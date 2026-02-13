@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>苏苏的心意</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f8f8f8;
+            font-family: "微软雅黑", sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+        /* 放大的便签样式 */
+        .note {
+            position: absolute;
+            padding: 20px 30px;
+            border-radius: 8px;
+            background: hsl(calc(360 * var(--hue)), 20%, 95%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 28px;
+            color: #000;
+            white-space: normal;
+            max-width: 90%;
+            transform: rotate(var(--rotate)) scale(0);
+            opacity: 0;
+            transition: all 0.6s ease-out;
+        }
+        .note::before {
+            content: "🥰";
+            margin-right: 12px;
+            color: #ff6b81;
+            font-size: 32px;
+        }
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="noteContainer"></div>
+
+    <script>
+        // 更多苏苏相关文案（共40条）
+        const texts = [
+            "保持好心情（苏苏专属）",
+            "苏苏的梦想一定会实现",
+            "期待和苏苏的每一次相遇",
+            "苏苏要永远爱自己",
+            "今天也在想苏苏",
+            "苏苏的烦恼全部消失",
+            "苏苏值得被世界温柔以待",
+            "苏苏别熬夜要早睡",
+            "苏苏今天也要元气满满",
+            "苏苏的笑容治愈一切",
+            "苏苏是我心中的小太阳",
+            "想和苏苏分享所有趣事",
+            "苏苏的存在让世界更温暖",
+            "苏苏要照顾好自己的身体",
+            "苏苏的努力终会有回报",
+            "苏苏的可爱藏都藏不住",
+            "和苏苏在一起特别安心",
+            "苏苏的小优点闪闪发光",
+            "苏苏的快乐比什么都重要",
+            "苏苏要一直这么优秀",
+            "苏苏今天有没有好好吃饭",
+            "苏苏的眼睛像星星一样亮",
+            "苏苏的声音让人很放松",
+            "苏苏是独一无二的存在",
+            "苏苏要记得按时喝水",
+            "苏苏的小习惯很可爱",
+            "苏苏要多笑笑哦",
+            "苏苏的认真让我心动",
+            "苏苏的坚持特别了不起",
+            "苏苏的未来一片光明",
+            "苏苏的穿搭品味超棒",
+            "苏苏的歌声很好听",
+            "苏苏要少玩手机多休息",
+            "苏苏的厨艺一定很棒",
+            "苏苏的旅行计划带我一个",
+            "苏苏的宠物一定很幸福",
+            "苏苏的朋友都很幸运",
+            "苏苏的幽默感满分",
+            "苏苏要永远保持好奇心",
+            "苏苏的名字超好听"
+        ];
+
+        const container = document.getElementById("noteContainer");
+        const delay = 400;
+        let zIndex = 1;
+
+        function createNote() {
+            const note = document.createElement("div");
+            note.className = "note";
+            note.innerText = texts[Math.floor(Math.random() * texts.length)];
+            
+            note.style.setProperty("--hue", Math.random() * 360);
+            note.style.setProperty("--rotate", `${(Math.random() - 0.5) * 15}deg`);
+            note.style.left = `${Math.random() * 90}%`;
+            note.style.top = `${Math.random() * 90}vh`;
+            note.style.zIndex = zIndex++;
+
+            container.appendChild(note);
+            setTimeout(() => {
+                note.style.transform = `rotate(var(--rotate)) scale(1)`;
+                note.style.opacity = "1";
+            }, 10);
+        }
+
+        window.onload = () => {
+            for (let i = 0; i < 10; i++) createNote(); // 初始加载10个
+            setInterval(createNote, delay);
+        };
+    </script>
+</body>
+</html>
